@@ -1,0 +1,35 @@
+[project]
+name = "gps-ins-ekf-fusion"
+version = "0.1.0"
+description = "Loosely-coupled GPS/INS fusion in 2D with an Extended Kalman Filter"
+readme = "README.md"
+authors = [{ name = "Cem C." }]
+requires-python = ">=3.12"
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=2.0",
+]
+
+[project.scripts]
+gps-ins-ekf = "gps_ins_ekf.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.12.7,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.uv.build-backend]
+module-name = "gps_ins_ekf"
